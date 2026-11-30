@@ -1,22 +1,26 @@
 package com.sudoku;
 
-import com.sudoku.engine.SudokuBoard;
-import com.sudoku.engine.SudokuSolver;
-import com.sudoku.model.SudokuResult;
+import java.util.List;
+
 import org.junit.AfterClass;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import java.util.List;
-
-import static com.sudoku.DataFixture.*;
+import static com.sudoku.DataFixture.createInvalidSudokuBord;
+import static com.sudoku.DataFixture.createSimpleSudokuBoard;
+import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionHardDifficulty;
+import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty;
 import static com.sudoku.UI.UserInterface.printSudokuBoard;
+import com.sudoku.engine.SudokuBoard;
+import com.sudoku.engine.SudokuSolver;
+import com.sudoku.model.SudokuResult;
 import static com.sudoku.model.SudokuResult.SOLVED;
 import static com.sudoku.model.SudokuResult.UNSOLVED;
+
 import static junit.framework.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 public class SudokuBoardTestSuite {
     private static int testCounter;

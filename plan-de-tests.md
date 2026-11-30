@@ -68,7 +68,7 @@ Validation des grilles :
 
 Ajouter également des cas pour une grille déjà complète et correcte, et une grille complète mais incorrecte.
 
-### 3.2 Priorité 2 : compléter les tests unitaires déjà présents
+### 3.2 Priorité 2 : compléter les tests unitaires déjà présents et organisation des tests
 
 Compléter les tests du plateau et du solveur avec des cas ciblés :
 
@@ -79,6 +79,7 @@ Compléter les tests du plateau et du solveur avec des cas ciblés :
 - absence de modification de la grille d’origine pendant la recherche ;
 - comportement de `deepCopy` pour les cases et leurs listes de candidats ;
 - plusieurs exécutions successives du solveur sur des instances distinctes.
+- organisation des tests dans différents fichiers (grande catégorie) et sous organiser avec des commentaires
 
 ### 3.3 Priorité 3 : tester la saisie et le déroulement du jeu
 

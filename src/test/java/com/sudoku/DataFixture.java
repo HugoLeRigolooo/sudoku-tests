@@ -127,4 +127,15 @@ public class DataFixture {
         sudokuBoard.setValue(3, 8, 8);
         return sudokuBoard;
     }
+
+    static SudokuBoard createCompleteSudokuBoard() {
+        SudokuBoard sudokuBoard = new SudokuBoard();
+        for (int i =0; i<=8 ; i++){
+            for (int j = 0 ; j<=8; j++){
+                sudokuBoard.setValue(i,j,(i+j)%8);
+            }
+        }
+        
+        return sudokuBoard;
+    }
 }
