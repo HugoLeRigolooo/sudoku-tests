@@ -48,8 +48,8 @@ Les scripts `run.bat` et `run.sh` facilitent le lancement, mais ne garantissent 
 | Aspect | Vérification présente | Ce qu’elle couvre | Limites constatées |
 |---|---|---|---|
 | Manipulation du plateau | Tests unitaires JUnit | Lecture et écriture des cases, détection des cases vides et copies superficielles ou profondes | Mal organisé, auncun tests vérifient les coordonnées hors grille ou les valeurs hors de l’intervalle 1 à 9 |
-| Règles du Sudoku | Tests unitaires JUnit | Détection des doublons dans une ligne, une colonne ou un bloc ; vérification des placements possibles | Mal organisé, quelques cas sont testés, mais pas toutes les combinaisons de conflits |
-| Solveur | Tests unitaires JUnit sur quelques grilles | Grille invalide, résolution par déductions et résolution récursive | Mal organisé, seulement quelques cas sont testés. |
+| Règles du Sudoku | Tests unitaires JUnit | Détection des doublons dans une ligne, une colonne ou un bloc et vérification des placements possibles | Les conflits sont testés séparément et aucun cas ne vérifie un placement soumis simultanément à plusieurs conflits. |
+| Solveur | Tests unitaires JUnit sur quelques grilles | Grille invalide, résolution par déductions et résolution récursive | Les tests ne couvrent que quatre scénarios et vérifie surtout le statut retourné. Ils ne testent ni une grille déjà complète, ni une grille sans doublon mais insoluble. |
 | Interface console | Aucune suite de tests automatisés dédiée | Lancement manuel de l’application | Les entrées mal formées, les messages et les transitions du jeu ne sont pas testés automatiquement |
 | Qualité du code et couverture | Compilation et tests avec Gradle | Vérification que le code compile et que les tests passent | Aucun outil de couverture, d’analyse statique ou de test par mutation n’est configuré ; aucune intégration continue n’est visible |
 
@@ -78,7 +78,6 @@ Compléter les tests du plateau et du solveur avec des cas ciblés :
 - branche récursive qui échoue avant de trouver une autre branche valide ;
 - absence de modification de la grille d’origine pendant la recherche ;
 - comportement de `deepCopy` pour les cases et leurs listes de candidats ;
-- plusieurs exécutions successives du solveur sur des instances distinctes.
 - organisation des tests dans différents fichiers (grande catégorie) et sous organiser avec des commentaires
 
 ### 3.3 Priorité 3 : tester la saisie et le déroulement du jeu
