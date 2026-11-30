@@ -1,5 +1,6 @@
 plugins {
     id 'java'
+    id 'info.solidsoft.pitest' version '1.15.0'
 }
 
 group 'com.sudoku'
@@ -9,21 +10,19 @@ java {
     sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
-jar {
-    archiveFileName = "Sudoku.jar"
-    from { configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) } }
-    manifest {
-        attributes(
-                'Main-Class': 'com.sudoku.SudokuApplication'
-        )
-    }
-}
-
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    testImplementation(group: 'junit', name: 'junit', version: '4.13')
-    testImplementation(group: 'org.mockito', name: 'mockito-all', version: '1.10.19')
+    testImplementation 'junit:junit:4.13'
+}
+
+pitest {
+    targetClasses = ['com.sudoku.*']
+    targetTests = ['com.sudoku.*Test']
+    mutators = ['DEFAULTS']
+    threads = 4
+    outputFormats = ['HTML', 'XML']
+    timestampedReports = false
 }

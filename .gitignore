@@ -32,3 +32,4 @@ HELP.md
 .vscode/
 
 *.class
+gradle.properties

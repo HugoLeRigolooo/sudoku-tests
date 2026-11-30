@@ -1,0 +1,35 @@
+name: CI Gradle
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Récupération du code source
+        uses: actions/checkout@v4
+
+      - name: Installation du JDK et activation du cache Gradle
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'gradle'
+
+      - name: Compilation et exécution des tests
+        run: ./gradlew build
+
+      - name: Sauvegarde des rapports de tests en cas d'échec
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-tests-gradle
+          path: build/reports/tests/test/
