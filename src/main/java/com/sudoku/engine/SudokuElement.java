@@ -30,6 +30,9 @@ public class SudokuElement {
     }
 
     public void setValue(int value) {
+        if (value < 0 || value > 9) {
+            throw new IllegalArgumentException("La valeur doit être comprise entre 0 et 9");
+        }
         this.value = value;
     }
 
