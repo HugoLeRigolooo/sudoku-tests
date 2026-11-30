@@ -1,19 +1,19 @@
 package com.sudoku;
 
-import com.sudoku.engine.SudokuBoard;
-import com.sudoku.engine.SudokuSolver;
-import com.sudoku.model.SudokuResult;
-import org.junit.Before;
-import org.junit.Test;
-
 import java.util.HashSet;
 import java.util.Set;
 
-import static com.sudoku.model.SudokuResult.SOLVED;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import org.junit.Before;
+import org.junit.Test;
+
+import com.sudoku.engine.SudokuBoard;
+import com.sudoku.engine.SudokuSolver;
+import com.sudoku.model.SudokuResult;
+import static com.sudoku.model.SudokuResult.SOLVED;
 
 public class SudokuSolutionValidationTest {
 
@@ -43,6 +43,7 @@ public class SudokuSolutionValidationTest {
                 () -> board.setValue(0, 0, 10)
         );
     }
+    
 
     // 2. Chaque ligne contient exactement une fois les valeurs de 1 à 9
 

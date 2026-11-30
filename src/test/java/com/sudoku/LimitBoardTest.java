@@ -1,13 +1,13 @@
 package com.sudoku;
 
-import com.sudoku.engine.SudokuBoard;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertThrows;
 import org.junit.BeforeClass;
 import org.junit.Test;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThrows;
+import com.sudoku.engine.SudokuBoard;
 
-public class TestLimitBoard {
+public class LimitBoardTest {
 
     @BeforeClass
     public static void beforeAllTests() {

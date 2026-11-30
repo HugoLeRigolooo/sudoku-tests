@@ -1,13 +1,12 @@
 package com.sudoku.engine;
 
-import com.sudoku.model.Coords;
-
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
 import static com.sudoku.engine.SudokuElement.EMPTY;
+import com.sudoku.model.Coords;
 
 public class SudokuBoard extends Prototype {
     static int SIZE = 9;
@@ -59,12 +58,11 @@ public class SudokuBoard extends Prototype {
     }
 
     public SudokuBoard deepCopy() {
-        SudokuBoard clonedSudokuBoard = shallowCopy();
         SudokuBoard deepClonedSudokuBoard = new SudokuBoard();
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
-                int value = clonedSudokuBoard.getValue(col, row);
-                deepClonedSudokuBoard.setValue(col, row, value);
+                deepClonedSudokuBoard.setValue(col, row, getValue(col, row));
+                deepClonedSudokuBoard.rows.get(row).getColumns().get(col).setPossibles(getPossibles(col, row));
             }
         }
         return deepClonedSudokuBoard;

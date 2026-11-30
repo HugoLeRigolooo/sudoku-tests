@@ -21,11 +21,18 @@ public class SudokuElement {
         return possibles;
     }
 
+    public void setPossibles(List<Integer> possibles) {
+        this.possibles = new ArrayList<>(possibles);
+    }
+
     public int getValue() {
         return value;
     }
 
     public void setValue(int value) {
+        if (value < 0 || value > 9) {
+            throw new IllegalArgumentException("La valeur doit être comprise entre 0 et 9");
+        }
         this.value = value;
     }
 
