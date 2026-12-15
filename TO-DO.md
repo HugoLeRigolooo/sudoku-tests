@@ -21,7 +21,7 @@ Compléter les tests du plateau et du solveur avec des cas ciblés :
 
 - [x] Tester les coordonnées minimales et maximales, puis les coordonnées hors plateau.
 - [x] Tester les valeurs 0, 1, 9 et les valeurs hors domaine.
-- [ ] Tester une cellule vide sans valeur candidate possible.
+- [x] Tester une cellule vide sans valeur candidate possible.
 - [x] Tester une branche récursive qui échoue avant de trouver une autre branche valide.
 - [x] Vérifier l’absence de modification de la grille d’origine pendant la recherche.
 - [x] Tester le comportement de `deepCopy` pour les cases et leurs listes de candidats.
@@ -31,15 +31,15 @@ Compléter les tests du plateau et du solveur avec des cas ciblés :
 
 La lecture directe depuis un scanner partagé et l’affichage statique rendent les tests de l’interface plus difficiles. Une évolution simple serait d’injecter les sources d’entrée et de sortie (par exemple un `Scanner` et un `PrintStream`) dans les contrôleurs. Les tests pourraient alors simuler les séquences saisies sans intervention humaine.
 
-- [ ] Injecter les sources d’entrée et de sortie dans les contrôleurs pour permettre de simuler les saisies et les affichages.
+- [x] Injecter les sources d’entrée et de sortie dans les contrôleurs pour permettre de simuler les saisies et les affichages.
 
 Cas de test suggérés :
 
-- [ ] Tester la saisie d’une coordonnée valide et d’une valeur nulle pour effacer une case.
-- [ ] Tester une ligne trop courte ou trop longue, des caractères non numériques, puis une saisie valide.
-- [ ] Tester le choix de résolution, la sortie de partie et une réponse de confirmation invalide.
-- [ ] Tester un scénario complet qui saisit une grille puis vérifie le résultat et les principaux messages.
-- [ ] Tester les décisions « nouvelle partie » et « quitter » avec des valeurs nulles ou aléatoires.
+- [x] Tester la saisie d’une coordonnée valide et d’une valeur nulle pour effacer une case.
+- [x] Tester une ligne trop courte ou trop longue, des caractères non numériques, puis une saisie valide.
+- [x] Tester le choix de résolution
+- [x] Tester un scénario complet qui saisit une grille puis vérifie le résultat et les principaux messages.
+- [x] Tester les décisions « nouvelle partie » et « quitter » avec des valeurs nulles ou aléatoires.
 
 ### 3.4 Priorité 4 : Autres tests et automatisation de la qualité
 

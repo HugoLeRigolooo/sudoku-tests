@@ -88,7 +88,7 @@ Cas de test suggérés :
 
 - saisie d’une coordonnée valide et saisie d’une valeur nulle pour effacer une case ;
 - ligne trop courte ou trop longue, caractères non numériques, puis saisie valide ;
-- choix de résolution, sortie de partie et réponse de confirmation invalide ;
+- choix de résolution qui fonctionne et qui ne fonctionne pas
 - scénario complet qui saisit une grille puis vérifie le résultat et les principaux messages ;
 - tester la décision « nouvelle partie » et « quitter » avec des valeurs nulles/aléatoires etc.
 

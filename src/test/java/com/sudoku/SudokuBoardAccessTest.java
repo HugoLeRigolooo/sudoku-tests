@@ -39,7 +39,7 @@ public class SudokuBoardAccessTest {
     }
 
     @Test
-    public void shouldValidatedEmptyCell() {
+    public void shouldValidateEmptyCell() {
         SudokuBoard sudokuBoard = new SudokuBoard();
         sudokuBoard.setValue(3, 3, 9);
 
@@ -57,5 +57,16 @@ public class SudokuBoardAccessTest {
         List<Integer> possibles = sudokuBoard.getPossibles(3, 3);
 
         assertEquals(9, possibles.size());
+    }
+
+    @Test
+    public void shouldDetectEmptyCellWithoutPossibleValues() {
+        SudokuBoard sudokuBoard = new SudokuBoard();
+        List<Integer> possibles = sudokuBoard.getPossibles(3, 3);
+
+        possibles.clear();
+
+        assertTrue(sudokuBoard.isCellEmpty(3, 3));
+        assertTrue(sudokuBoard.getPossibles(3, 3).isEmpty());
     }
 }
