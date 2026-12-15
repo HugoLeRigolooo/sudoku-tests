@@ -53,3 +53,5 @@ Cas de test suggérés :
 - [ ] **Code coverage** : mesurer la couverture selon la formule 100 × nombre de lignes exécutées / nombre total de lignes.
 - [ ] **Couverture de code avec JaCoCo (en bonus)** : utiliser JaCoCo pour produire un rapport indiquant les lignes et les branches exécutées par les tests. Analyser le solveur et les décisions récursives, ainsi que la validation du plateau et la saisie.
 - [ ] **Analyse statique (en bonus)** : utiliser un outil comme SpotBugs pour rechercher des constructions susceptibles de provoquer des erreurs.
+
+=> ./gradlew --continue check pitest
