@@ -1,2 +1,3 @@
-./gradlew build
-java -jar build/libs/Sudoku.jar
+#!/bin/sh
+cd "$(dirname "$0")"
+exec ./gradlew --console=plain run "$@"

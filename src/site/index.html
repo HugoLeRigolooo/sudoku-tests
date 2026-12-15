@@ -1,0 +1,100 @@
+<!-- Généré par IA -->
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Rapports qualité — Sudoku Solver</title>
+  <style>
+    :root {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #f3f6fb;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --blue: #2563eb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header {
+      padding: 3.5rem max(1.25rem, calc((100% - 1040px) / 2));
+      color: white;
+      background: radial-gradient(ellipse at top right, #3b82f6 0, transparent 42%),
+                  linear-gradient(125deg, #101a35, #172554 72%, #1e3a8a);
+    }
+    .eyebrow { margin: 0 0 .75rem; color: #bfdbfe; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.04em; }
+    header p:last-child { max-width: 650px; margin: 1rem 0 0; color: #dbeafe; line-height: 1.65; }
+    main { width: min(1040px, calc(100% - 2.5rem)); margin: 2rem auto 4rem; }
+    .notice { margin-bottom: 1.5rem; padding: 1rem 1.2rem; border: 1px solid #bfdbfe; border-radius: 14px; background: #eff6ff; color: #1e3a8a; line-height: 1.55; }
+    .notice strong { color: #172554; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 1rem; }
+    .card { min-height: 170px; padding: 1.25rem; border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: 0 8px 24px rgb(15 23 42 / 4%); }
+    .card h2 { margin: 0; font-size: 1.08rem; letter-spacing: -.015em; }
+    .card p { margin: .55rem 0 1rem; color: var(--muted); font-size: .92rem; line-height: 1.5; }
+    .links { display: flex; flex-wrap: wrap; gap: .55rem; }
+    a { color: var(--blue); font-size: .9rem; font-weight: 650; text-decoration: none; }
+    a:hover, a:focus-visible { text-decoration: underline; }
+    .pill { display: inline-flex; align-items: center; padding: .48rem .7rem; border: 1px solid #dbeafe; border-radius: 999px; background: #f8fbff; }
+    footer { margin-top: 1.5rem; color: var(--muted); font-size: .85rem; line-height: 1.6; }
+    code { padding: .15rem .35rem; border-radius: 5px; background: #e8edf5; color: #263449; font-size: .9em; }
+    @media (prefers-reduced-motion: no-preference) { .card { transition: transform .18s ease, box-shadow .18s ease; } .card:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgb(15 23 42 / 8%); } }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">Sudoku Solver · qualité logicielle</p>
+    <h1>Rapports du projet</h1>
+    <p>Un point d’accès unique aux résultats des tests, de la couverture et des analyses statiques.</p>
+  </header>
+  <main>
+    <div class="notice">
+      <strong>Générer ou actualiser les rapports :</strong>
+      exécuter <code>./gradlew --continue check pitest qualityReportSite</code> depuis la racine du projet.
+      Certains rapports peuvent être absents si leur outil n’a pas pu démarrer.
+    </div>
+    <section class="grid" aria-label="Rapports disponibles">
+      <article class="card">
+        <h2>Tests automatisés</h2>
+        <p>Résultats détaillés des tests JUnit exécutés avec Gradle.</p>
+        <div class="links"><a class="pill" href="../tests/test/index.html">Ouvrir le rapport des tests</a></div>
+      </article>
+      <article class="card">
+        <h2>Couverture JaCoCo</h2>
+        <p>Lignes et branches couvertes par les tests.</p>
+        <div class="links"><a class="pill" href="../jacoco/test/html/index.html">Ouvrir JaCoCo</a></div>
+      </article>
+      <article class="card">
+        <h2>Mutation PIT</h2>
+        <p>Résistance des tests aux mutations du code.</p>
+        <div class="links"><a class="pill" href="../pitest/index.html">Ouvrir PIT</a></div>
+      </article>
+      <article class="card">
+        <h2>Checkstyle</h2>
+        <p>Conformité aux règles de style Java, pour le code et les tests.</p>
+        <div class="links">
+          <a class="pill" href="../checkstyle/main.html">Code principal</a>
+          <a class="pill" href="../checkstyle/test.html">Tests</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>PMD</h2>
+        <p>Détection de problèmes de qualité et de pratiques à risque.</p>
+        <div class="links">
+          <a class="pill" href="../pmd/main.html">Code principal</a>
+          <a class="pill" href="../pmd/test.html">Tests</a>
+        </div>
+      </article>
+      <article class="card">
+        <h2>SpotBugs</h2>
+        <p>Analyse statique des défauts potentiels et des problèmes de sécurité.</p>
+        <div class="links"><a class="pill" href="../spotbugs.html">Ouvrir SpotBugs</a></div>
+      </article>
+    </section>
+    <footer>Les rapports sont générés par leurs tâches Gradle respectives et restent stockés dans <code>build/reports</code>. Cette page les référence sans modifier leurs fichiers.</footer>
+  </main>
+</body>
+</html>

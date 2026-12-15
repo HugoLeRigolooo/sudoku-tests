@@ -1,6 +1,12 @@
 plugins {
     id 'java'
+    id 'application'
     id 'info.solidsoft.pitest' version '1.15.0'
+    id 'jacoco'
+    id 'checkstyle'
+    id 'pmd'
+    id 'gradle.site' version "0.6"
+    id 'com.github.spotbugs' version "6.5.15"
 }
 
 group 'com.sudoku'
@@ -10,11 +16,48 @@ java {
     sourceCompatibility = JavaVersion.VERSION_1_8
 }
 
+application {
+    mainClass = 'com.sudoku.SudokuApplication'
+}
+
+tasks.named('run', JavaExec) {
+    standardInput = System.in
+}
+
+test {
+    finalizedBy jacocoTestReport
+}
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+jacoco {
+    toolVersion = "0.8.15"
+}
+
+checkstyle {
+    toolVersion = "14.5.0"
+
+    configFile = file("${rootDir}/config/checkstyle/google_checks.xml")
+}
+
+pmd {
+    consoleOutput = true
+    toolVersion = "7.16.0"
+    rulesMinimumPriority = 5
+    ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
+}
+
 repositories {
     mavenCentral()
 }
 
 dependencies {
+    spotbugsPlugins 'com.h3xstream.findsecbugs:findsecbugs-plugin:1.14.0'
     testImplementation 'junit:junit:4.13'
 }
 
@@ -26,3 +69,48 @@ pitest {
     outputFormats = ['HTML', 'XML']
     timestampedReports = false
 }
+
+spotbugs {
+  toolVersion = '4.10.5'
+}
+
+// tasks.withType(Checkstyle).configureEach {
+//     javaLauncher = javaToolchains.launcherFor {
+//         languageVersion = JavaLanguageVersion.of(17)
+//     }
+// }
+
+// tasks.withType(Pmd).configureEach {
+//     javaLauncher = javaToolchains.launcherFor {
+//         languageVersion = JavaLanguageVersion.of(17)
+//     }
+// }
+
+tasks.withType(Checkstyle){
+    reports {
+        xml.required = false
+        html.required = true
+    }
+}
+
+tasks.spotbugsMain {
+    reports.create("html") {
+        required = true
+        outputLocation = file("$buildDir/reports/spotbugs.html")
+        setStylesheet("fancy-hist.xsl")
+    }
+}
+
+tasks.register('qualityReportSite', Sync) {
+    group = 'reporting'
+    description = 'Assembles a dashboard linking to the generated quality reports.'
+    from(layout.projectDirectory.dir('src/site'))
+    into(layout.buildDirectory.dir('reports/quality-site'))
+
+    // Keep this independent so the dashboard can still be assembled when an
+    // analysis task fails because it found violations. Invoke with --continue.
+    mustRunAfter tasks.named('check'), tasks.named('pitest')
+}
+
+check.finalizedBy qualityReportSite
+pitest.finalizedBy qualityReportSite
