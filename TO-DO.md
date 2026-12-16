@@ -55,3 +55,7 @@ Cas de test suggérés :
 - [ ] **Analyse statique (en bonus)** : utiliser un outil comme SpotBugs pour rechercher des constructions susceptibles de provoquer des erreurs.
 
 => ./gradlew --continue check pitest
+
+test d'intégration mention
+
+Faire les tests de propriété

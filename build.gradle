@@ -113,4 +113,7 @@ tasks.register('qualityReportSite', Sync) {
 }
 
 check.finalizedBy qualityReportSite
-pitest.finalizedBy qualityReportSite
+
+tasks.named('pitest').configure {
+    finalizedBy qualityReportSite
+}

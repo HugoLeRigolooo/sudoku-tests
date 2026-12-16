@@ -1,13 +1,13 @@
 package com.sudoku;
 
-import com.sudoku.engine.SudokuBoard;
-import org.junit.Test;
-
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+import org.junit.Test;
+
+import com.sudoku.engine.SudokuBoard;
 
 public class SudokuBoardAccessTest {
     @Test
@@ -61,6 +61,7 @@ public class SudokuBoardAccessTest {
 
     @Test
     public void shouldDetectEmptyCellWithoutPossibleValues() {
+        // test exploite un défaut d'encapsulation getPossibles() retourne la référence directe à la liste interne, permettant possibles.clear() qui modifie directement l'état de l'objet.
         SudokuBoard sudokuBoard = new SudokuBoard();
         List<Integer> possibles = sudokuBoard.getPossibles(3, 3);
 
