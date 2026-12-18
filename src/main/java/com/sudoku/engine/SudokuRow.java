@@ -32,9 +32,7 @@ public class SudokuRow {
         return columns.get(column).getPossibles();
     }
 
-    List<Integer> getMutablePossibles(int column) {
-        return columns.get(column).getMutablePossibles();
-    }
+    
 
     void setPossibles(int column, List<Integer> possibles) {
         columns.get(column).setPossibles(possibles);

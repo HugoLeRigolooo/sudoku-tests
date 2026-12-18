@@ -20,10 +20,6 @@ public class SudokuElement {
         return new ArrayList<>(possibles);
     }
 
-    List<Integer> getMutablePossibles() {
-        return possibles;
-    }
-
     public void setPossibles(List<Integer> possibles) {
         this.possibles = new ArrayList<>(possibles);
     }

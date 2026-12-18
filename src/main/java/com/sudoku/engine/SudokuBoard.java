@@ -35,9 +35,7 @@ public class SudokuBoard extends Prototype {
         return rows.get(rowNumber).getPossibles(columnNumber);
     }
 
-    List<Integer> getMutablePossibles(int columnNumber, int rowNumber) {
-        return rows.get(rowNumber).getMutablePossibles(columnNumber);
-    }
+    
 
     void removePossible(int columnNumber, int rowNumber, int value) {
         rows.get(rowNumber).removePossible(columnNumber, value);
@@ -60,7 +58,7 @@ public class SudokuBoard extends Prototype {
         try {
             clone = (SudokuBoard) super.clone();
         } catch (CloneNotSupportedException e) {
-            e.printStackTrace();
+            // CloneNotSupportedException ne devrait jamais se produire car Cloneable est implémenté
         }
         return clone;
     }

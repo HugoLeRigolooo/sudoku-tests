@@ -45,12 +45,12 @@ public class SudokuUserController implements UserController {
     public SudokuBoard putValuesOnSudokuBoard() {
         String confirm = "";
         SudokuBoard sudokuBoard = new SudokuBoard();
-        while (!confirm.equals("sudoku")) {
+        while (!"sudoku".equals(confirm)) {
             scanner.nextLine();
             sudokuBoard.setValue(UserDialogs.getCellValue(scanner));
             printSudokuBoard(sudokuBoard);
-            confirm = enterData(CONFIRM).toLowerCase();
-            if (confirm.equals("x")) {
+            confirm = enterData(CONFIRM).toLowerCase(java.util.Locale.ROOT);
+            if ("x".equals(confirm)) {
                 sudokuBoard.setForceExit(true);
                 break;
             }

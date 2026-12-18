@@ -1,4 +1,4 @@
-name: CI Gradle
+name: CI Gradle - Projet VV
 
 on:
   push:
@@ -14,9 +14,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout
       - name: Récupération du code
         uses: actions/checkout@v4
 
+      # 2. Configuration Java
       - name: Installation du JDK 21 et cache Gradle
         uses: actions/setup-java@v4
         with:
@@ -24,18 +26,43 @@ jobs:
           distribution: 'temurin'
           cache: 'gradle'
 
-      - name: Compilation (sans tests)
-        run: ./gradlew assemble
+      # 3. Compilation
+      - name: Compilation
+        run: ./gradlew compileJava compileTestJava
 
-      - name: Exécution des tests unitaires
+      # 4. Exécution séparée des analyses qualité
+      - name: CheckStyle (tolérant aux violations)
+        run: ./gradlew checkstyleMain checkstyleTest --continue || echo "CheckStyle terminé (violations détectées)"
+
+      - name: PMD (tolérant aux violations) 
+        run: ./gradlew pmdMain pmdTest --continue || echo "PMD terminé (violations détectées)"
+
+      - name: SpotBugs (échoue si erreurs critiques)
+        run: ./gradlew spotbugsMain spotbugsTest
+
+      # 5. Tests unitaires
+      - name: Tests unitaires
         run: ./gradlew test
 
-      - name: Analyse des tests par mutation (PITest)
+      # 6. PITest
+      - name: Tests par mutation
         run: ./gradlew pitest
 
-      - name: Sauvegarde de tous les rapports
+      # 7. Génération du site avec les rapports
+      - name: Génération du site avec les rapports
+        run: ./gradlew qualityReportSite
+
+      # 8. Sauvegarde les rapports
+      - name: Sauvegarde des rapports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: rapports-gradle-complet
-          path: build/reports/
+          name: rapports-${{github.run_number}}
+          path: |
+            build/reports/checkstyle/
+            build/reports/pmd/
+            build/reports/spotbugs.html
+            build/reports/pitest/
+            build/reports/jacoco/
+            build/reports/tests/
+            build/reports/quality-site/

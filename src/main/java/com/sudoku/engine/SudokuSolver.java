@@ -5,12 +5,14 @@ import java.util.List;
 import java.util.stream.IntStream;
 
 import static com.sudoku.engine.SudokuBoard.SIZE;
+import com.sudoku.engine.SudokuElement;
 import com.sudoku.model.Coords;
 import com.sudoku.model.SudokuResult;
 import static com.sudoku.model.SudokuResult.SOLVED;
 import static com.sudoku.model.SudokuResult.UNSOLVED;
 
 public class SudokuSolver {
+    private static final int MIN_EMPTY_CELLS_FOR_BACKTRACKING = 2;
     private SudokuBoard resolvedSudoku;
 
     public SudokuResult resolveSudoku(SudokuBoard sudokuBoard) {
@@ -32,12 +34,12 @@ public class SudokuSolver {
             return SOLVED;
         } else {
             List<Coords> emptyCells = getUnsolvedCells(sudokuBoard);
-            if (emptyCells.size() < 2) {
+            if (emptyCells.size() < MIN_EMPTY_CELLS_FOR_BACKTRACKING) {
                 resolvedSudoku = sudokuBoard;
                 return UNSOLVED;
             }
             for (Coords cell : emptyCells) {
-                for (Integer value : sudokuBoard.getMutablePossibles(cell.getCol(), cell.getRow())) {
+                for (Integer value : sudokuBoard.getPossibles(cell.getCol(), cell.getRow())) {
                     SudokuBoard sudokuBoardCopy = sudokuBoard.deepCopy();
                     sudokuBoardCopy.setValue(cell.getCol(), cell.getRow(), value);
                     sudokuBoardCopy.removePossible(cell.getCol(), cell.getRow(), value);
@@ -56,9 +58,9 @@ public class SudokuSolver {
         for (int col = 0; col < SIZE; col++) {
             for (int row = 0; row < SIZE; row++) {
                 if (sudokuBoard.isCellEmpty(col, row)) {
-                    removeFromRow(sudokuBoard, sudokuBoard.getMutablePossibles(col, row), row);
-                    removeFromCol(sudokuBoard, sudokuBoard.getMutablePossibles(col, row), col);
-                    removeFromBox(sudokuBoard, sudokuBoard.getMutablePossibles(col, row), col, row);
+                    removeFromRow(sudokuBoard, col, row);
+                    removeFromCol(sudokuBoard, col, row);
+                    removeFromBox(sudokuBoard, col, row);
                 }
             }
         }
@@ -79,25 +81,33 @@ public class SudokuSolver {
         return changed;
     }
 
-    private void removeFromRow(SudokuBoard sudokuBoard, List<Integer> possibles, int row) {
-        IntStream.range(0, SIZE)
-                .mapToObj(n -> sudokuBoard.getValue(n, row))
-                .forEach(n -> possibles.remove(n));
+    private void removeFromRow(SudokuBoard sudokuBoard, int col, int row) {
+        for (int n = 0; n < SIZE; n++) {
+            int value = sudokuBoard.getValue(n, row);
+            if (value != SudokuElement.EMPTY) {
+                sudokuBoard.removePossible(col, row, value);
+            }
+        }
     }
 
-    private void removeFromCol(SudokuBoard sudokuBoard, List<Integer> possibles, int col) {
-        IntStream.range(0, SIZE)
-                .mapToObj(n -> sudokuBoard.getValue(col, n))
-                .forEach(n -> possibles.remove(n));
+    private void removeFromCol(SudokuBoard sudokuBoard, int col, int row) {
+        for (int n = 0; n < SIZE; n++) {
+            int value = sudokuBoard.getValue(col, n);
+            if (value != SudokuElement.EMPTY) {
+                sudokuBoard.removePossible(col, row, value);
+            }
+        }
     }
 
-    private void removeFromBox(SudokuBoard sudokuBoard, List<Integer> possibles, int col, int row) {
+    private void removeFromBox(SudokuBoard sudokuBoard, int col, int row) {
         int boxX = col / 3;
         int boxY = row / 3;
         for (int dx = 0; dx < 3; dx++) {
             for (int dy = 0; dy < 3; dy++) {
-                Integer value = sudokuBoard.getValue(boxX * 3 + dx, boxY * 3 + dy);
-                possibles.remove(value);
+                int value = sudokuBoard.getValue(boxX * 3 + dx, boxY * 3 + dy);
+                if (value != SudokuElement.EMPTY) {
+                    sudokuBoard.removePossible(col, row, value);
+                }
             }
         }
     }
