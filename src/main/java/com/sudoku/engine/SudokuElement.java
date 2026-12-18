@@ -6,7 +6,6 @@ import java.util.List;
 import static com.sudoku.engine.SudokuBoard.SIZE;
 
 public class SudokuElement {
-    private static int element = -1;
     static final int EMPTY = 0;
     private int value = EMPTY;
     private List<Integer> possibles = new ArrayList<>();
@@ -18,11 +17,26 @@ public class SudokuElement {
     }
 
     public List<Integer> getPossibles() {
+        return new ArrayList<>(possibles);
+    }
+
+    List<Integer> getMutablePossibles() {
         return possibles;
     }
 
     public void setPossibles(List<Integer> possibles) {
         this.possibles = new ArrayList<>(possibles);
+    }
+
+    void removePossible(int possible) {
+        possibles.remove(Integer.valueOf(possible));
+    }
+
+    SudokuElement copy() {
+        SudokuElement copy = new SudokuElement();
+        copy.value = value;
+        copy.setPossibles(possibles);
+        return copy;
     }
 
     public int getValue() {
@@ -38,16 +52,6 @@ public class SudokuElement {
 
     @Override
     public String toString() {
-        element++;
-        if (element % 3 == 0) {
-            return (value != EMPTY) ? "| " + value : "| " + " ";
-        } else if (element == 8 || element == 17 || element == 26 || element == 35 ||
-                element == 44 || element == 53 || element == 62 || element == 71) {
-            return (value != EMPTY) ? value + " |" : " " + " |";
-        } else if (element == 80) {
-            element = -1;
-            return (value != EMPTY) ? value + " |" : " " + " |";
-        }
-        return (value != EMPTY) ? value + "" : " ";
+        return value == EMPTY ? " " : Integer.toString(value);
     }
 }

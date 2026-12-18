@@ -8,7 +8,7 @@ public final class SudokuDefinition {
 
     public SudokuDefinition(final String userName, final SudokuBoard sudokuBoard) {
         this.userName = userName;
-        this.sudokuBoard = sudokuBoard;
+        this.sudokuBoard = sudokuBoard.deepCopy();
     }
 
     public String getUserName() {
@@ -16,6 +16,6 @@ public final class SudokuDefinition {
     }
 
     public SudokuBoard getSudokuBoard() {
-        return sudokuBoard;
+        return sudokuBoard.deepCopy();
     }
 }

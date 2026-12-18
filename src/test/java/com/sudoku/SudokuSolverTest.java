@@ -1,24 +1,24 @@
 package com.sudoku;
 
+import java.util.Arrays;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import org.junit.Test;
+
+import static com.sudoku.DataFixture.createCompletedValidSudokuBoard;
+import static com.sudoku.DataFixture.createDuplicateFreeBoardUnsolvableDueToEarlierWrongPlacement;
+import static com.sudoku.DataFixture.createInvalidSudokuBord;
+import static com.sudoku.DataFixture.createSimpleSudokuBoard;
+import static com.sudoku.DataFixture.createSudokuBoardThatRequiresBacktrackingAfterFailedBranch;
+import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionHardDifficulty;
+import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty;
+import static com.sudoku.UI.UserInterface.printSudokuBoard;
 import com.sudoku.engine.SudokuBoard;
 import com.sudoku.engine.SudokuSolver;
 import com.sudoku.model.SudokuResult;
-import org.junit.Test;
-
-import java.util.Arrays;
-
-import static com.sudoku.DataFixture.createInvalidSudokuBord;
-import static com.sudoku.DataFixture.createSimpleSudokuBoard;
-import static com.sudoku.DataFixture.createCompletedValidSudokuBoard;
-import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionHardDifficulty;
-import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty;
-import static com.sudoku.DataFixture.createDuplicateFreeBoardUnsolvableDueToEarlierWrongPlacement;
-import static com.sudoku.DataFixture.createSudokuBoardThatRequiresBacktrackingAfterFailedBranch;
-import static com.sudoku.UI.UserInterface.printSudokuBoard;
 import static com.sudoku.model.SudokuResult.SOLVED;
 import static com.sudoku.model.SudokuResult.UNSOLVED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 
 public class SudokuSolverTest {
     @Test
@@ -99,8 +99,8 @@ public class SudokuSolverTest {
         SudokuBoard resolvedSudoku = sudokuSolver.getResolvedSudoku();
 
         assertEquals(SOLVED, sudokuResult);
-        // The first candidate (2) fails, so the solver must try 9 to find a solution.
-        assertEquals(Arrays.asList(2, 9), sudokuBoard.getPossibles(0, 6));
+        // The solver explores a copy and leaves the input grid's candidates unchanged.
+        assertEquals(Arrays.asList(1, 2, 3, 4, 5, 6, 7, 8, 9), sudokuBoard.getPossibles(0, 6));
         assertEquals(9, resolvedSudoku.getValue(0, 6));
         assertTrue(resolvedSudoku.isSudokuBoardValid(resolvedSudoku));
     }

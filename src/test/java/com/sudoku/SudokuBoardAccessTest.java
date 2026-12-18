@@ -60,14 +60,13 @@ public class SudokuBoardAccessTest {
     }
 
     @Test
-    public void shouldDetectEmptyCellWithoutPossibleValues() {
-        // test exploite un défaut d'encapsulation getPossibles() retourne la référence directe à la liste interne, permettant possibles.clear() qui modifie directement l'état de l'objet.
+    public void shouldReturnPossibleValuesAsADefensiveCopy() {
         SudokuBoard sudokuBoard = new SudokuBoard();
         List<Integer> possibles = sudokuBoard.getPossibles(3, 3);
 
         possibles.clear();
 
         assertTrue(sudokuBoard.isCellEmpty(3, 3));
-        assertTrue(sudokuBoard.getPossibles(3, 3).isEmpty());
+        assertEquals(9, sudokuBoard.getPossibles(3, 3).size());
     }
 }

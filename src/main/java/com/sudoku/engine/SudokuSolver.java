@@ -1,13 +1,12 @@
 package com.sudoku.engine;
 
-import com.sudoku.model.Coords;
-import com.sudoku.model.SudokuResult;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
 import static com.sudoku.engine.SudokuBoard.SIZE;
+import com.sudoku.model.Coords;
+import com.sudoku.model.SudokuResult;
 import static com.sudoku.model.SudokuResult.SOLVED;
 import static com.sudoku.model.SudokuResult.UNSOLVED;
 
@@ -15,6 +14,10 @@ public class SudokuSolver {
     private SudokuBoard resolvedSudoku;
 
     public SudokuResult resolveSudoku(SudokuBoard sudokuBoard) {
+        return resolveSudokuInternal(sudokuBoard.deepCopy());
+    }
+
+    private SudokuResult resolveSudokuInternal(SudokuBoard sudokuBoard) {
         if (!sudokuBoard.isSudokuBoardValid(sudokuBoard)) {
             resolvedSudoku = sudokuBoard;
             return UNSOLVED;
@@ -34,11 +37,11 @@ public class SudokuSolver {
                 return UNSOLVED;
             }
             for (Coords cell : emptyCells) {
-                for (Integer value : sudokuBoard.getPossibles(cell.getCol(), cell.getRow())) {
+                for (Integer value : sudokuBoard.getMutablePossibles(cell.getCol(), cell.getRow())) {
                     SudokuBoard sudokuBoardCopy = sudokuBoard.deepCopy();
                     sudokuBoardCopy.setValue(cell.getCol(), cell.getRow(), value);
-                    sudokuBoardCopy.getPossibles(cell.getCol(), cell.getRow()).remove(value);
-                    if (resolveSudoku(sudokuBoardCopy) == SOLVED) return SOLVED;
+                    sudokuBoardCopy.removePossible(cell.getCol(), cell.getRow(), value);
+                    if (resolveSudokuInternal(sudokuBoardCopy) == SOLVED) return SOLVED;
                 }
             }
             return UNSOLVED;
@@ -46,16 +49,16 @@ public class SudokuSolver {
     }
 
     public SudokuBoard getResolvedSudoku() {
-        return resolvedSudoku;
+        return resolvedSudoku == null ? null : resolvedSudoku.deepCopy();
     }
 
     private void resolveStageOne(SudokuBoard sudokuBoard) {
         for (int col = 0; col < SIZE; col++) {
             for (int row = 0; row < SIZE; row++) {
                 if (sudokuBoard.isCellEmpty(col, row)) {
-                    removeFromRow(sudokuBoard, sudokuBoard.getPossibles(col, row), row);
-                    removeFromCol(sudokuBoard, sudokuBoard.getPossibles(col, row), col);
-                    removeFromBox(sudokuBoard, sudokuBoard.getPossibles(col, row), col, row);
+                    removeFromRow(sudokuBoard, sudokuBoard.getMutablePossibles(col, row), row);
+                    removeFromCol(sudokuBoard, sudokuBoard.getMutablePossibles(col, row), col);
+                    removeFromBox(sudokuBoard, sudokuBoard.getMutablePossibles(col, row), col, row);
                 }
             }
         }

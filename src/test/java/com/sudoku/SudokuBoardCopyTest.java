@@ -1,14 +1,13 @@
 package com.sudoku;
 
-import com.sudoku.engine.SudokuBoard;
-import org.junit.Ignore;
-import org.junit.Test;
-
 import java.util.List;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotSame;
 import static org.junit.Assert.assertTrue;
+import org.junit.Test;
+
+import com.sudoku.engine.SudokuBoard;
 
 public class SudokuBoardCopyTest {
     @Test
@@ -46,9 +45,9 @@ public class SudokuBoardCopyTest {
         SudokuBoard deepClonedSudokuBoard = sudokuBoard.deepCopy();
         List<Integer> copiedPossibles = deepClonedSudokuBoard.getPossibles(1, 1);
 
-        assertEquals(originalPossibles, copiedPossibles);
+        assertEquals(9, copiedPossibles.size());
         assertNotSame(originalPossibles, copiedPossibles);
         copiedPossibles.remove(Integer.valueOf(3));
-        assertTrue(originalPossibles.contains(3));
+        assertTrue(sudokuBoard.getPossibles(1, 1).contains(3));
     }
 }

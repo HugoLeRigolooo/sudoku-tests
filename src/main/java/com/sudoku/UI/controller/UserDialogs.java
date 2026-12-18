@@ -1,16 +1,16 @@
 package com.sudoku.UI.controller;
 
-import com.sudoku.model.Coords;
+import java.util.Scanner;
 
 import static com.sudoku.UI.UserInterface.printErrorMessage;
 import static com.sudoku.UI.UserInterface.printValidCharacters;
-import static com.sudoku.UI.controller.UserController.SCANNER;
+import com.sudoku.model.Coords;
 
 public class UserDialogs {
-    public static Coords getCellValue() {
+    public static Coords getCellValue(Scanner scanner) {
         while (true) {
             printValidCharacters();
-            String s = SCANNER.nextLine();
+            String s = scanner.nextLine();
             try {
                 int row = Integer.parseInt(s.substring(0, 1));
                 int col = Integer.parseInt(s.substring(1, 2));

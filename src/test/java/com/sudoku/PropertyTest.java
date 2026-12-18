@@ -6,11 +6,11 @@ import org.junit.Test;
 
 import static com.sudoku.DataFixture.createCompletedValidSudokuBoard;
 import static com.sudoku.DataFixture.createSimpleSudokuBoard;
+import static com.sudoku.DataFixture.createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty;
 import com.sudoku.engine.SudokuBoard;
 import com.sudoku.engine.SudokuSolver;
 import com.sudoku.model.SudokuResult;
 import static com.sudoku.model.SudokuResult.SOLVED;
-import static com.sudoku.model.SudokuResult.UNSOLVED;
 
 public class PropertyTest {
 
@@ -23,13 +23,13 @@ public class PropertyTest {
         SudokuResult result = solver.resolveSudoku(solvedGrid);
         
         assertEquals(SOLVED, result);
-        assertEquals(solvedGrid.toString(), s   olver.getResolvedSudoku().toString());
+        assertEquals(solvedGrid.toString(), solver.getResolvedSudoku().toString());
     }
 
     @Test
     public void solverIsDeterministic_sameGridGivesSameResult() {
         // Propriété: pour une même grille, le solveur doit toujours produire le même résultat
-        SudokuBoard grid = createSimpleSudokuBoard();
+        SudokuBoard grid = createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty();
         SudokuSolver solver1 = new SudokuSolver();
         SudokuSolver solver2 = new SudokuSolver();
         
@@ -42,7 +42,7 @@ public class PropertyTest {
     @Test
     public void originalCluesArePreserved_cluesNeverChangedDuringSolving() {
         // Propriété: les valeurs initiales ne doivent jamais être modifiés pendant la résolution
-        SudokuBoard grid = createSimpleSudokuBoard();
+        SudokuBoard grid = createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty();
         SudokuBoard original = grid.deepCopy();
         SudokuSolver solver = new SudokuSolver();
 
@@ -60,8 +60,8 @@ public class PropertyTest {
 
     @Test
     public void solutionRespectsRules() {
-        // Propriété: si le solveur trouve une solution, cette solution doit respecter toutes les règles Sudoku
-        SudokuBoard grid = createSimpleSudokuBoard();
+        // Propriété: si le solveur trouve une solution, cette solution doit respecter toutes les règles Sudoku, ne vérifie pas que la solution est complète
+        SudokuBoard grid = createSudokuBordThatAlgorithmWillSolveUsingRecursionMediumDifficulty();
         SudokuSolver solver = new SudokuSolver();
         
         SudokuResult result = solver.resolveSudoku(grid);

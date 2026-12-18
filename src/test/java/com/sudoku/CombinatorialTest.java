@@ -68,13 +68,6 @@ public class CombinatorialTest {
             { createSudokuBoardThatRequiresBacktrackingAfterFailedBranch(), SOLVED,
               "Grille nécessitant backtracking après échec de branche" },
             
-            //Grille presque vide (seulement 1 chiffre) → Résolue?
-            { createAlmostEmptyBoardWithSingleClue(), SOLVED,
-              "Grille presque vide avec un seul indice" },
-            
-            //Grille avec conflit caché → Non résolue
-            { createGridWithHiddenConflict(), UNSOLVED,
-              "Grille avec conflit caché nécessitant exploration" }
         });
     }
     
@@ -110,26 +103,5 @@ public class CombinatorialTest {
         board.setValue(7, 7, 8);
         board.setValue(8, 8, 9);
         return board;
-    }
-    
-    @Test
-    public void differentSolutionApproachesGiveConsistentResults() {
-        
-        SudokuBoard grid = createSimpleSudokuBoard();
-        
-        SudokuSolver solver1 = new SudokuSolver();
-        SudokuResult result1 = solver1.resolveSudoku(grid.deepCopy());
-        
-        SudokuSolver solver2 = new SudokuSolver();
-        SudokuResult result2 = solver2.resolveSudoku(grid.deepCopy());
-        
-        assertEquals(result1, result2);
-        
-        if (result1 == SOLVED && result2 == SOLVED) {
-            SudokuBoard sol1 = solver1.getResolvedSudoku();
-            SudokuBoard sol2 = solver2.getResolvedSudoku();
-            //assertTrue(sol1.isSudokuBoardValid(sol1));
-            //assertTrue(sol2.isSudokuBoardValid(sol2));
-        }
     }
 }

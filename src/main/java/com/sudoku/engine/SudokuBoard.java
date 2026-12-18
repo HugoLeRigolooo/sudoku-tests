@@ -9,7 +9,7 @@ import static com.sudoku.engine.SudokuElement.EMPTY;
 import com.sudoku.model.Coords;
 
 public class SudokuBoard extends Prototype {
-    static int SIZE = 9;
+    static final int SIZE = 9;
     private boolean forceExit;
     private List<SudokuRow> rows = new ArrayList<>();
 
@@ -20,23 +20,31 @@ public class SudokuBoard extends Prototype {
     }
 
     public int getValue(int columnNumber, int rowNumber) {
-        return rows.get(rowNumber).getColumns().get(columnNumber).getValue();
+        return rows.get(rowNumber).getValue(columnNumber);
     }
 
     public void setValue(int columnNumber, int rowNumber, int value) {
-        rows.get(rowNumber).getColumns().get(columnNumber).setValue(value);
+        rows.get(rowNumber).setValue(columnNumber, value);
     }
 
     public void setValue(Coords coords) {
-        rows.get(coords.getRow()).getColumns().get(coords.getCol()).setValue(coords.getValue());
+        rows.get(coords.getRow()).setValue(coords.getCol(), coords.getValue());
     }
 
     public List<Integer> getPossibles(int columnNumber, int rowNumber) {
-        return rows.get(rowNumber).getColumns().get(columnNumber).getPossibles();
+        return rows.get(rowNumber).getPossibles(columnNumber);
+    }
+
+    List<Integer> getMutablePossibles(int columnNumber, int rowNumber) {
+        return rows.get(rowNumber).getMutablePossibles(columnNumber);
+    }
+
+    void removePossible(int columnNumber, int rowNumber, int value) {
+        rows.get(rowNumber).removePossible(columnNumber, value);
     }
 
     public boolean isCellEmpty(int columnNumber, int rowNumber) {
-        return rows.get(rowNumber).getColumns().get(columnNumber).getValue() == EMPTY;
+        return rows.get(rowNumber).getValue(columnNumber) == EMPTY;
     }
 
     public boolean isExitForced() {
@@ -62,15 +70,33 @@ public class SudokuBoard extends Prototype {
         for (int row = 0; row < SIZE; row++) {
             for (int col = 0; col < SIZE; col++) {
                 deepClonedSudokuBoard.setValue(col, row, getValue(col, row));
-                deepClonedSudokuBoard.rows.get(row).getColumns().get(col).setPossibles(getPossibles(col, row));
+                deepClonedSudokuBoard.rows.get(row).setPossibles(col, getPossibles(col, row));
             }
         }
+        deepClonedSudokuBoard.setForceExit(forceExit);
         return deepClonedSudokuBoard;
     }
 
     @Override
     public String toString() {
-        return "  " + rows + "\n";
+        StringBuilder display = new StringBuilder("  +-------+-------+-------+\n");
+        for (int row = 0; row < SIZE; row++) {
+            display.append("  | ");
+            for (int column = 0; column < SIZE; column++) {
+                int value = getValue(column, row);
+                display.append(value == EMPTY ? " " : Integer.toString(value));
+                if (column == 2 || column == 5) {
+                    display.append(" | ");
+                } else if (column < SIZE - 1) {
+                    display.append(' ');
+                }
+            }
+            display.append(" |\n");
+            if (row == 2 || row == 5 || row == SIZE - 1) {
+                display.append("  +-------+-------+-------+\n");
+            }
+        }
+        return display.toString();
     }
 
     public boolean isSudokuBoardValid(SudokuBoard sudokuBoard) {
@@ -102,14 +128,14 @@ public class SudokuBoard extends Prototype {
 
     private boolean isNumberPlacedInRow(int rowNumber, int value) {
         for (int i = 0; i < SIZE; i++) {
-            if (rows.get(rowNumber).getColumns().get(i).getValue() == value) return true;
+            if (rows.get(rowNumber).getValue(i) == value) return true;
         }
         return false;
     }
 
     private boolean isNumberPlacedInColumn(int columnNumber, int value) {
         for (int i = 0; i < SIZE; i++) {
-            if (rows.get(i).getColumns().get(columnNumber).getValue() == value) return true;
+            if (rows.get(i).getValue(columnNumber) == value) return true;
         }
         return false;
     }
@@ -120,7 +146,7 @@ public class SudokuBoard extends Prototype {
 
         for (int col = boxColumn * 3; col < boxColumn * 3 + 3; col++) {
             for (int row = boxRow * 3; row < boxRow * 3 + 3; row++) {
-                if (rows.get(row).getColumns().get(col).getValue() == value)
+                if (rows.get(row).getValue(col) == value)
                     return true;
             }
         }
@@ -128,8 +154,8 @@ public class SudokuBoard extends Prototype {
     }
 
     private boolean hasDuplicateNumberInLine(SudokuBoard sudokuBoard, Set<Integer> valuesInSet, int x, int y, boolean isEndOfLine) {
-        if (sudokuBoard.rows.get(x).getColumns().get(y).getValue() != 0) {
-            if (!valuesInSet.add(sudokuBoard.rows.get(x).getColumns().get(y).getValue())) {
+        if (sudokuBoard.rows.get(x).getValue(y) != 0) {
+            if (!valuesInSet.add(sudokuBoard.rows.get(x).getValue(y))) {
                 return true;
             }
         }
@@ -143,8 +169,8 @@ public class SudokuBoard extends Prototype {
 
         for (int col = boxColumn * 3; col < boxColumn * 3 + 3; col++) {
             for (int row = boxRow * 3; row < boxRow * 3 + 3; row++) {
-                if (sudokuBoard.rows.get(row).getColumns().get(col).getValue() != 0) {
-                    if (!valuesInSet.add(sudokuBoard.rows.get(row).getColumns().get(col).getValue())) {
+                if (sudokuBoard.rows.get(row).getValue(col) != 0) {
+                    if (!valuesInSet.add(sudokuBoard.rows.get(row).getValue(col))) {
                         return true;
                     }
                 }

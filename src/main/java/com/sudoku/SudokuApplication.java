@@ -5,6 +5,6 @@ import com.sudoku.engine.SudokuRunner;
 
 public final class SudokuApplication {
     public static void main(String[] args) {
-        new SudokuRunner(new SudokuUserController()).run();
+        new SudokuRunner().run(new SudokuUserController());
     }
 }

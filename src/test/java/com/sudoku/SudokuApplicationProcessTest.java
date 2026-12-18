@@ -1,9 +1,5 @@
 package com.sudoku;
 
-import com.sudoku.engine.SudokuBoard;
-import org.junit.Ignore;
-import org.junit.Test;
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.InputStream;
@@ -17,6 +13,9 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
+import org.junit.Test;
+
+import com.sudoku.engine.SudokuBoard;
 
 public class SudokuApplicationProcessTest {
     // run SudokuApplication dans un processus séparé pour tester la gestion des entrées dans le terminal
@@ -27,7 +26,7 @@ public class SudokuApplicationProcessTest {
 
         assertEquals(0, result.exitCode);
         assertTrue(result.output.contains("Thanks for playing Alice"));
-        assertEquals(1, countOccurrences(result.output, "| 4,"));
+        assertEquals(1, countOccurrences(result.output, "| 4"));
         assertTrue(result.errorOutput.isEmpty());
     }
     
