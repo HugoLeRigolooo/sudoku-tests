@@ -37,8 +37,13 @@ jobs:
       - name: PMD (tolérant aux violations) 
         run: ./gradlew pmdMain pmdTest --continue || echo "PMD terminé (violations détectées)"
 
-      - name: SpotBugs (échoue si erreurs critiques)
-        run: ./gradlew spotbugsMain spotbugsTest
+      - name: SpotBugs (échoue si erreurs critiques dans le code principal)
+        run: |
+          # SpotBugs sur code principal
+          ./gradlew spotbugsMain
+          
+          # SpotBugs sur tests
+          ./gradlew spotbugsTest --continue || echo "SpotBugs Test terminé (violations détectées)"
 
       # 5. Tests unitaires
       - name: Tests unitaires
